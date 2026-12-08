@@ -1,22 +1,23 @@
 # Groww Feedback Intelligence — Product Pulse + Fee Explainer
 
-A follow-on workflow for the **Groww Mutual Fund Facts Assistant (Milestone 4)**. It transforms a curated set of public customer feedback into a structured Product pulse and a reusable Support explanation for a fee-related confusion.
+A follow-on workflow for the **Groww Mutual Fund Facts Assistant (Milestone 4)**. It transforms curated public customer feedback into a structured Product pulse and a reusable Support explanation for a fee-related confusion.
 
-## Deliverables
+## Working browser prototype
 
-- [Interactive browser prototype](index.html)
-- [Review sample CSV](data/groww_public_reviews_2026-10-13_to_2026-12-08.csv)
-- [Weekly Product Pulse (Markdown)](outputs/weekly_product_pulse.md)
+The Vercel deployment root is this `feedback-workflow` directory. The root `index.html` is the standalone static demo; root `data/` and `outputs/` directories contain the files linked by the browser prototype.
+
+- [Interactive browser prototype source](index.html)
+- [Review sample CSV](data/groww_public_reviews_2026-10-13_to-2026-12-08.csv)
+- [Weekly Product Pulse](outputs/weekly_product_pulse.md)
 - [Customer fee explainer — BER vs TER](outputs/fee_explainer_ber_vs_ter.md)
 - [Structured Notes payload](outputs/notes_entry.json)
-- [Email draft preview (unsent)](outputs/email_draft_preview.txt)
+- [Unsent email draft preview](outputs/email_draft_preview.txt)
 - [Source list](outputs/source_list.csv)
 - [Demo walkthrough](demo_script.md)
-- Streamlit app, optional LLM analysis, local MCP server and approval-gated action handlers.
 
 ## Review Intelligence
 
-Sample window: 13 October–8 December 2026. Six public posts dated 9–30 November 2026 are included. Reviews are grouped into four coded themes (maximum allowed: five):
+Sample window: 13 October–8 December 2026. Six curated public posts dated 9–30 November 2026 are included. The records are grouped into four coded themes:
 
 1. Funds movement / settlement visibility — 2 records
 2. Execution reliability / order status — 2 records
@@ -25,50 +26,45 @@ Sample window: 13 October–8 December 2026. Six public posts dated 9–30 Novem
 
 **Selected fee issue:** Base Expense Ratio (BER) vs Total Expense Ratio (TER) confusion. One public Reddit post compared a 0.26% figure shown on Groww with approximately 1.57% elsewhere. This is a high-relevance FAQ candidate, but only one direct BER/TER post appears in this sample. It is not evidence that the issue is frequent or statistically prevalent.
 
-Most remaining posts relate to app-wide trading, funding or withdrawal journeys, not exclusively mutual funds. Do not describe them as mutual-fund-only findings. The review sample is curated, not a complete scrape or representative survey. Review the CSV source URLs and dates before using quotes externally.
+Most other posts relate to app-wide trading, funding or withdrawal journeys, not exclusively mutual funds. This is a curated sample, not a complete scrape or representative survey.
 
 ## Fee Explainer
 
-The generated explanation distinguishes BER from TER, asks users to compare the same scheme, plan and period, notes that scheme expenses are reflected in NAV, and distinguishes exit load as a separate scheme-specific redemption charge. It links to Groww and AMFI official sources and includes a last-checked date.
+The generated explanation distinguishes BER from TER, asks users to compare the same scheme, plan and period, notes that scheme expenses are reflected in NAV, and distinguishes exit load as a separate scheme-specific redemption charge. It links to official Groww and AMFI sources and includes a last-checked date.
 
-## Run the browser prototype
+## Vercel deployment
 
-Open `index.html` locally. It is a standalone interface and uses the files in `assets/` for downloads. The Notes and email actions are local simulations with a visible approval checkbox.
+This project is a static HTML site at the repository subdirectory root. A small `vercel.json` config is included. Do not set this project up as a Python or Streamlit serverless app. The Streamlit and MCP backend has been moved under `backend/` so Vercel does not attempt to interpret the Streamlit `app.py` as a serverless function.
 
-## Run the Streamlit prototype
+## Optional Streamlit / MCP backend
+
+The optional Python implementation lives in [backend/](backend/). From this `feedback-workflow` directory:
 
 ```bash
-python -m venv .venv
-# Windows PowerShell: .venv\\Scripts\\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
+pip install -r backend/requirements.txt
+streamlit run backend/app.py
 ```
 
-For a fresh uploaded review CSV, set `OPENAI_API_KEY` (optionally `OPENAI_MODEL=gpt-4o-mini`). The supplied six-record example is pre-coded for deterministic review. The optional LLM analysis asks for no more than five themes, top three themes, three source-backed quotes, and a fee issue only when the source records support one.
+For uploaded CSV analysis, set `OPENAI_API_KEY` (optionally `OPENAI_MODEL=gpt-4o-mini`). The supplied sample is pre-coded for deterministic review. The optional LLM analysis is limited to five themes, top three themes, exact source-backed quotes and a fee issue only when evidence supports one.
 
-Expected CSV columns: `review_date`, `platform`, `product_area`, `review_excerpt`, `source_url`.
-
-## MCP and approval gating
-
-The local MCP server exposes two tools:
-
-- `append_to_internal_notes(entry_json, approved=false)`
-- `create_customer_clarification_email(subject, body, approved=false)`
-
-Both reject a write unless `approved=true`. The Streamlit UI also requires a human approval checkbox before enabling either action.
-
-**Integration boundary:** these are local simulated destinations. The Notes action appends to a local Markdown file; the email action creates an unsent `.eml` draft. No remote Notion page or Gmail API draft is created, and no email is sent. To make the writes live, replace the local functions in `actions.py` with authenticated Notion and Gmail adapters while preserving the approval guard.
-
-Run the MCP server:
+Run the local MCP server:
 
 ```bash
-python mcp_server.py
+python backend/mcp_server.py
 ```
 
 Example MCP client configuration is in [mcp-config.example.json](mcp-config.example.json).
 
-## Fee explanation official references
+### MCP approval gate
+
+The local MCP server exposes:
+
+- `append_to_internal_notes(entry_json, approved=false)`
+- `create_customer_clarification_email(subject, body, approved=false)`
+
+Both actions reject writes unless a human passes `approved=true`. The current actions write to a local Markdown notes log and a local unsent `.eml` draft. **They do not create a remote Notion page or Gmail draft, and they do not send email.** Replace the local adapters with authenticated remote Notion/Gmail adapters only after credentials and scopes are configured, keeping the approval guard.
+
+## Official fee references
 
 - [Groww — Why Groww now shows BER instead of TER](https://groww.in/updates/groww-now-shows-base-expense-ratio-instead-of-total-expense-ratio)
 - [AMFI — Total Expense Ratio of Mutual Fund Schemes](https://www.amfiindia.com/ter-of-mf-schemes)
@@ -79,7 +75,7 @@ Last checked: 8 December 2026.
 
 ## Limitations and next steps
 
-- Expand the public review sample and verify frequency with first-party Support ticket or search data.
-- Re-validate all mutable fee facts against the latest scheme disclosure before use.
+- Expand the review sample and validate issue frequency with first-party Support ticket or search data.
+- Re-check mutable fee values against the latest scheme disclosures before customer use.
 - Evaluate quote representativeness, source reliability and BER/TER comprehension with users.
-- Implement live Notion and Gmail MCP adapters only after credentials, scopes and approval policies are configured.
+- Implement live Notion and Gmail adapters only after configuring authenticated connections.
