@@ -1,0 +1,10 @@
+{
+ "date":"2026-12-08",
+ "top_themes":[
+  {"theme":"Funds movement / settlement visibility","sample_count":2,"sample_total":6},
+  {"theme":"Execution reliability / order status","sample_count":2,"sample_total":6},
+  {"theme":"Expense ratio / fee clarity","sample_count":1,"sample_total":6}
+ ],
+ "identified_fee_issue":"BER vs TER comparison confusion. One public post supports this as an FAQ candidate; sample frequency is not established.",
+ "source_links":["https://groww.in/updates/groww-now-shows-base-expense-ratio-instead-of-total-expense-ratio","https://www.amfiindia.com/ter-of-mf-schemes"]
+}
