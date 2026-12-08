@@ -42,7 +42,7 @@ The optional Python implementation lives in [backend/](backend/). From this `fee
 
 ```bash
 pip install -r backend/requirements.txt
-streamlit run backend/app.py
+streamlit run backend/streamlit_dashboard.py
 ```
 
 For uploaded CSV analysis, set `OPENAI_API_KEY` (optionally `OPENAI_MODEL=gpt-4o-mini`). The supplied sample is pre-coded for deterministic review. The optional LLM analysis is limited to five themes, top three themes, exact source-backed quotes and a fee issue only when evidence supports one.
