@@ -6,7 +6,7 @@ From the `feedback-workflow` folder:
 
 ```bash
 pip install -r backend/requirements.txt
-streamlit run backend/app.py
+streamlit run backend/streamlit_dashboard.py
 ```
 
 Run the local MCP server:
