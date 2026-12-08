@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-08",
+  "top_themes": [
+    {
+      "theme": "Funds movement / settlement visibility",
+      "sample_count": 2,
+      "sample_total": 6,
+      "summary": "Delayed credits and unclear withdrawal or funding status."
+    },
+    {
+      "theme": "Execution reliability / order status",
+      "sample_count": 2,
+      "sample_total": 6,
+      "summary": "Lag, refresh behaviour and uncertainty about order completion."
+    },
+    {
+      "theme": "Expense ratio / fee clarity",
+      "sample_count": 1,
+      "sample_total": 6,
+      "summary": "A user compared BER shown on Groww with TER reported elsewhere."
+    }
+  ],
+  "weekly_pulse": "Weekly Product Pulse — Groww Mutual Fund FAQ Assistant. Review window: 13 Oct–8 Dec 2026; sample: six public posts dated 9–30 Nov. Funds movement / settlement (2/6): delayed credits and unclear withdrawal or funding status. Execution reliability (2/6): lag, refresh behaviour and uncertainty about order completion. Expense-ratio clarity (1/6): one MF investor compared 0.26% on Groww with approximately 1.57% elsewhere. User quotes: “The expense ratio displayed on Groww was just 0.26%, but ... the figure was around 1.57%.”; “Once you sell your stocks, then your amount don't get credited in your wallet.”; “It has been 13 days since money was deducted from my bank account...”. Key observation: BER may be compared with broader TER as if equivalent; app-wide status and execution complaints also need clearer explanations. Actions: label BER/TER separately with an inline breakdown; link scheme, plan and reporting period to official disclosures with as-of date; tag BER/TER, exit-load and settlement contacts and track repeat contacts.",
+  "identified_fee_issue": "BER vs TER confusion. One public Reddit post compared 0.26% shown on Groww with approximately 1.57% elsewhere. This is a high-relevance FAQ candidate, not evidence of a frequent complaint.",
+  "explanation_bullets": [
+    "Groww’s headline expense figure is BER, the base management and operating expense measure.",
+    "TER is broader and includes BER plus eligible brokerage, transaction costs and applicable statutory levies such as GST.",
+    "Compare the same scheme, Direct or Regular plan and reporting period; the user-reported 0.26% vs ~1.57% is not a verified calculation.",
+    "Scheme expenses are reflected in NAV and are not normally a separate bank debit.",
+    "TER is annualised; check current scheme disclosures and AMFI using the same period.",
+    "Exit load is a separate scheme-specific redemption charge, not BER or TER."
+  ],
+  "source_links": [
+    "https://groww.in/updates/groww-now-shows-base-expense-ratio-instead-of-total-expense-ratio",
+    "https://www.amfiindia.com/ter-of-mf-schemes"
+  ]
+}
