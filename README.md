@@ -181,3 +181,16 @@ Official instructions: https://docs.streamlit.io/deploy/streamlit-community-clou
 - [Safety policy](policy.py)
 - [Policy tests](tests/test_policy.py)
 
+
+## Milestone 5 — Customer Feedback Intelligence Workflow
+
+The Milestone 5 extension transforms public customer feedback into a weekly Product pulse and a reusable Support explanation for a fee-related confusion.
+
+- [Open the complete feedback-workflow project](feedback-workflow/)
+- [Review the interactive browser prototype source](feedback-workflow/index.html)
+- [Review the sample public reviews CSV](feedback-workflow/data/groww_public_reviews_2026-10-13_to-2026-12-08.csv)
+- [Weekly Product Pulse](feedback-workflow/outputs/weekly_product_pulse.md)
+- [BER vs TER customer explanation](feedback-workflow/outputs/fee_explainer_ber_vs_ter.md)
+- [Demo walkthrough](feedback-workflow/demo_script.md)
+
+**Evidence and integration caveat:** the sample contains six curated public posts, with one direct BER/TER confusion post. It is an FAQ candidate, not proof of a frequent issue. Approval-gated MCP actions currently write to local Notes-style and unsent email artifacts; live Notion/Gmail writes are not configured.
