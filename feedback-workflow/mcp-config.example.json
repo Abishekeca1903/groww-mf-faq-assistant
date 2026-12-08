@@ -2,7 +2,9 @@
   "mcpServers": {
     "groww-product-feedback": {
       "command": "python",
-      "args": ["/absolute/path/to/feedback-workflow/mcp_server.py"]
+      "args": [
+        "/absolute/path/to/feedback-workflow/backend/mcp_server.py"
+      ]
     }
   }
 }
